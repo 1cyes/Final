@@ -97,9 +97,9 @@
     "evidence": {
       "core": {
         "result": "Everything works",
-        "test": "",
-        "link": "",
-        "done": false
+        "test": "shows everything but the image",
+        "link": "https://github.com/pduarte1397-dot/Final-Development-Road-Project-Team-Work-.git",
+        "done": true
       }
     },
     "dailyDraft": {
