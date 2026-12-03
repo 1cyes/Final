@@ -94,11 +94,18 @@
       "personal": "My role is to help with the gam by making the unity world .",
       "questions": ""
     },
-    "evidence": {},
+    "evidence": {
+      "core": {
+        "result": "Everything works",
+        "test": "",
+        "link": "",
+        "done": false
+      }
+    },
     "dailyDraft": {
       "meeting": "CS110-2026-12-03",
       "worked": "I finish doing the build structure about the game",
-      "next": "What do next is the",
+      "next": "What do next is the combine the characters we made to the game.",
       "blocker": "",
       "evidence": ""
     },
@@ -244,6 +251,22 @@
         "revision": 1,
         "worked": "What I did was to organize the folder structure that I was going to use for the game in unity",
         "next": "The next task to do is to finish the folder structure then start making the buildings and structures",
+        "blocker": "",
+        "evidence": "",
+        "tasks": [
+          {
+            "title": "Start the Unity 2D tests",
+            "due": "2026-11-22T13:21",
+            "done": false,
+            "result": ""
+          }
+        ]
+      },
+      {
+        "date": "2026-12-03",
+        "revision": 1,
+        "worked": "I finish doing the build structure about the game",
+        "next": "What do next is the combine the characters we made to the game.",
         "blocker": "",
         "evidence": "",
         "tasks": [
