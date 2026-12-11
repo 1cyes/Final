@@ -105,7 +105,7 @@
     "dailyDraft": {
       "meeting": "CS110-2026-12-10",
       "worked": "I make the improvments to the game",
-      "next": "",
+      "next": "add the pictures we add to the game",
       "blocker": "",
       "evidence": ""
     },
@@ -283,6 +283,22 @@
         "revision": 1,
         "worked": "I made the game work",
         "next": "the next thing to do it. Is to add our characters to the story",
+        "blocker": "",
+        "evidence": "",
+        "tasks": [
+          {
+            "title": "Start the Unity 2D tests",
+            "due": "2026-11-22T13:21",
+            "done": false,
+            "result": ""
+          }
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "revision": 1,
+        "worked": "I make the improvments to the game",
+        "next": "add the pictures we add to the game",
         "blocker": "",
         "evidence": "",
         "tasks": [
