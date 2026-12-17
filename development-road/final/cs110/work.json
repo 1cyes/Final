@@ -164,8 +164,8 @@
     },
     "dailyDraft": {
       "meeting": "CS110-2026-12-17",
-      "worked": "I fins",
-      "next": "",
+      "worked": "I finish today we made the game. And made it playable to anyone",
+      "next": "next thing to do is improve it more in the future",
       "blocker": "",
       "evidence": ""
     },
@@ -375,6 +375,22 @@
         "revision": 1,
         "worked": "We made improvements to the game",
         "next": "improve it more",
+        "blocker": "",
+        "evidence": "",
+        "tasks": [
+          {
+            "title": "Start the Unity 2D tests",
+            "due": "2026-11-22T13:21",
+            "done": false,
+            "result": ""
+          }
+        ]
+      },
+      {
+        "date": "2026-12-17",
+        "revision": 1,
+        "worked": "I finish today we made the game. And made it playable to anyone",
+        "next": "next thing to do is improve it more in the future",
         "blocker": "",
         "evidence": "",
         "tasks": [
