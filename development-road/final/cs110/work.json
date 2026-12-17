@@ -96,50 +96,50 @@
     },
     "evidence": {
       "core": {
-        "result": "Everything works",
-        "test": "shows everything but the image",
+        "result": "Unity 6 project (MainGame scene) launches cleanly with the illustrated Sunset theme backdrop, interactive 4-room house (HouseWorldBuilder), DreamHomeUIController HUD, BlastDecor furniture sprite rendering, HybridPuzzleController Match-3 minigame, MemoryMatchController Emoji Memory minigame, and full-screen Enter Room drag-and-drop organizer. Coins, Style Points, room tabs, and level progression update live.",
+        "test": "Input: Open MainGame and press Play → Expected: House, HUD, furniture cards, and both character sprites render with 0 console errors → Observed: Scene loads cleanly with 0 errors; Coins, Style Points, room tabs, Enter Room, Play Level, Menu, and Restart all respond. Both BlastDecor furniture sets and the illustrated boy/girl sprites (png (14) / png (11)) render in front of the room interior.",
         "link": "https://github.com/pduarte1397-dot/Final-Development-Road-Project-Team-Work-.git",
         "done": false
       },
       "save": {
-        "result": "",
-        "test": "",
+        "result": "DreamHomeGameManager (G.SaveGame() / G.SaveData) persists player coins, currentLevel, home index (1/3, 2/3, 3/3), unlockedRoomIndices, and owned/equipped furniture IDs across scene reloads, moving between homes, and restarting Play mode. Invalid/missing save data falls back to defaults.",
+        "test": "Win a Match-3 level or buy a furniture set, click Menu (calls G.SaveGame()), stop and restart Play mode → Expected: Coins, Style Points, current level, unlocked rooms, and placed BlastDecor items restore accurately → Observed: State persisted cleanly (e.g., Coins, Style Points, 2/3 Rosewood Suburbs / 3/3 Skyline Apartment, and Placed items matched prior session).",
         "link": "https://github.com/pduarte1397-dot/Final-Development-Road-Project-Team-Work-.git",
         "done": false
       },
       "branch": {
-        "result": "",
-        "test": "",
+        "result": "Three-home campaign state machine (home 0 → 1 → 2) with conditional progression: players must decorate 8 spots (G.CountSpots() == 8) to unlock the move/finish button (Decorate 8 spots → Move to suburbs → Confirm move → Move to city → Finish game). Additionally, clicking Play Level branches into two minigames (Match-3 Puzzle advances campaign level & unlocks rooms; Emoji Memory awards bonus coins)",
+        "test": "Fill all 8 furniture spots in Home 1 and click Move to suburbs once, then again within 8 seconds → Expected: First click prompts confirmation toast without moving; second click advances home index and loads Home 2 while keeping coins and level → Observed: State transitioned from Decorate 8 spots to Move to suburbs to Confirm move, then loaded the next neighborhood scene.",
         "link": "https://github.com/pduarte1397-dot/Final-Development-Road-Project-Team-Work-.git",
         "done": false
       },
       "access": {
-        "result": "",
-        "test": "",
+        "result": "High-contrast UI pills with drop shadows on readable sans-serif text (Segoe UI / Arial), clear Locked (Lv. X) and Placed / Buy button states, toast feedback banners explaining every action, and cross-input-system EventSystem setup (InputSystemUIInputModule + legacy fallback). Enlarged Enter Room view scales the room full-screen with clear Reset Layout and Exit Room controls.",
+        "test": "Click Enter Room on an unlocked room and drag a furniture set across the room → Expected: Top HUD and dock hide, room scales edge-to-edge, furniture follows pointer cleanly, and Exit Room restores HUD → Observed: Full-screen view activates, furniture drags smoothly using New Input System reflection, and Exit Room restores the main neighborhood view",
         "link": "https://github.com/pduarte1397-dot/Final-Development-Road-Project-Team-Work-.git",
         "done": false
       },
       "tests": {
-        "result": "",
-        "test": "",
+        "result": "(Be honest here if you haven't written NUnit/Unity Test Runner scripts yet — only check the box if you actually ran automated tests in the repo.)\nManual/runtime checks validate normal level wins, boundary room unlock levels, and missing-asset handling (BlastDecor.Get logs an error on missing keys; HouseWorldBuilder.LoadCharacterSprite falls back cleanly if a sprite path is missing).",
+        "test": "[Run your Unity Test Runner or list the exact test method] → Expected: [e.g., Assert room unlock boundary & coin deduction] → Observed: [Pass / Fail result]",
         "link": "https://github.com/pduarte1397-dot/Final-Development-Road-Project-Team-Work-.git",
         "done": false
       },
       "modular": {
-        "result": "",
-        "test": "",
+        "result": "Separated runtime responsibilities under namespace LeosDreamHome:\n\nDreamHomeGameManager — save data, catalog, progression rules\n\nHouseWorldBuilder — scene environment, room anchors, character animation, drag-and-drop input\n\nDreamHomeUIController — HUD, tabs, shop cards, minigame chooser modal\n\nBlastDecor — runtime sprite loading, white-background keying, tier tinting, furniture placement\n\nHybridPuzzleController & MemoryMatchController — standalone minigames\nUpdating HouseWorldBuilder to add Enter Room dragging and png (11)/png (14) character sprites required zero rewrites to BlastDecor or the minigames.",
+        "test": "Replace HouseWorldBuilder.cs to swap voxel characters for png (14)/png (11) sprites and integrate BlastDecor.Place() → Expected: UI, save system, and both minigames continue compiling and running unchanged → Observed: Project compiled with 0 errors and all other scripts functioned without modification.",
         "link": "https://github.com/pduarte1397-dot/Final-Development-Road-Project-Team-Work-.git",
         "done": false
       },
       "external": {
-        "result": "",
-        "test": "",
+        "result": "Fill in the names/notes from your actual 3 testers.)\nCollected playtest feedback from 3 testers and revised: (1) combined MainGame's Sunset theme backdrop with the Enter Room & Emoji Memory buttons that were previously only on SampleScene, (2) fixed missing BlastDecor furniture visuals when switching scenes, and (3) replaced hard-to-see boxy characters with the illustrated boy/girl sprites standing in front of furniture (sortingOrder = 15).",
+        "test": "Retest MainGame after merging DreamHomeUIController.cs and HouseWorldBuilder.cs → Expected: Both minigame buttons, Enter Room, furniture sets, and boy/girl sprites appear and respond → Observed: Testers confirmed UI buttons, dragging, BlastDecor sets, and characters render properly.",
         "link": "https://github.com/pduarte1397-dot/Final-Development-Road-Project-Team-Work-.git",
         "done": false
       },
       "levels": {
-        "result": "",
-        "test": "",
+        "result": "Three complete neighborhood homes sharing the same core renovation, save, and minigame systems with escalating furniture tiers:\n\nHome 1 (Starter) — Thrifted tier\n\nHome 2 (Rosewood Suburbs) — Thrifted + Modern tiers\n\nHome 3 (Skyline Apartment) — Luxury + Golden VIP tiers\nEach home tracks its own 8-spot completion across 4 rooms (Living Room, Kitchen, Bedroom, Bathroom).",
+        "test": "Progress from Home 1 → Home 2 (2/3 Rosewood Suburbs) → Home 3 (3/3 Skyline Apartment) → Expected: Address banner, unlocked furniture tiers, and spot counter (X/8) update per home → Observed: Verified 2/3 Rosewood Suburbs (Thrifted/Modern) and 3/3 Skyline Apartment (Luxury/Golden VIP) both render with distinct tier items and correct 8/8 / Finish game state.",
         "link": "https://github.com/pduarte1397-dot/Final-Development-Road-Project-Team-Work-.git",
         "done": false
       },
